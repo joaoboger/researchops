@@ -1,0 +1,38 @@
+filters:
+  and:
+    - type == "study-chapter"
+    - file.inFolder("30-Areas/study/example-book")
+formulas:
+  progress: if(read, "📖", "◻️") + " " + if(notes, "✍️", "◻️") + " " + if(code, "📈", "◻️")
+properties:
+  formula.progress:
+    displayName: Read · Notes · Code
+  title:
+    displayName: Chapter
+views:
+  - type: cards
+    name: Gallery
+    order:
+      - title
+      - formula.progress
+      - pages
+    sort:
+      - property: chapter
+        direction: ASC
+    image: note.cover
+    imageFit: contain
+    imageAspectRatio: 0.7
+    cardSize: 220
+  - type: table
+    name: Checklist
+    order:
+      - chapter
+      - title
+      - pages
+      - read
+      - notes
+      - code
+      - file.mtime
+    sort:
+      - property: chapter
+        direction: ASC

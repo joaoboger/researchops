@@ -1,0 +1,35 @@
+filters:
+  and:
+    - type == "project"
+    - file.inFolder("10-Projects")
+views:
+  - type: table
+    name: Active
+    filters:
+      and:
+        - status == "active"
+    order:
+      - file.name
+      - summary
+      - repo
+      - wandb_project
+      - started
+  - type: table
+    name: Prospects
+    filters:
+      and:
+        - status == "prospect"
+    order:
+      - file.name
+      - summary
+      - started
+  - type: table
+    name: All
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - summary
+      - started

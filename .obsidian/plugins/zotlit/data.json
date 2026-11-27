@@ -1,0 +1,82 @@
+{
+  "__VERSION__": 9,
+  "release.previous-version": "2.1.4",
+  "note.literature-folder": "20-Literature",
+  "template.folder": "90-System/templates/zotlit",
+  "note.frontmatter-fields": [
+    {
+      "key": "type",
+      "expr": "\"literature\"",
+      "language": "liquid",
+      "merge": "replace"
+    },
+    {
+      "key": "citekey",
+      "expr": "zt.citationKey",
+      "merge": "replace",
+      "language": "liquid"
+    },
+    {
+      "key": "title",
+      "expr": "zt.title",
+      "merge": "replace",
+      "language": "liquid"
+    },
+    {
+      "key": "authors",
+      "expr": "zt.authors | map: \"fullName\"",
+      "language": "liquid",
+      "merge": "replace"
+    },
+    {
+      "key": "year",
+      "expr": "zt.date.year",
+      "language": "liquid",
+      "merge": "replace"
+    },
+    {
+      "key": "status",
+      "expr": "\"to-read\"",
+      "language": "liquid",
+      "merge": "keep"
+    },
+    {
+      "key": "projects",
+      "expr": "zt.collections | collection_paths | where_exp: \"p\", \"p contains \\\"_Projects/\\\"\" | arr_replace: \"_Projects/\", \"[[\" | arr_suffix: \"]]\"",
+      "language": "liquid",
+      "merge": "append"
+    },
+    {
+      "key": "tags",
+      "expr": "\"literature\" | split: \",\"",
+      "language": "liquid",
+      "merge": "append"
+    },
+    {
+      "key": "zotero",
+      "expr": "zt.backlink | split: zt.key | first | append: \"@\" | append: zt.citationKey",
+      "language": "liquid",
+      "merge": "replace"
+    },
+    {
+      "key": "doi",
+      "expr": "zt.DOI",
+      "language": "liquid",
+      "merge": "replace"
+    },
+    {
+      "key": "url",
+      "expr": "zt.url",
+      "language": "liquid",
+      "merge": "replace"
+    }
+  ],
+  "zotero.library-scope": {
+    "mode": "selected",
+    "libraries": [
+      {
+        "type": "personal"
+      }
+    ]
+  }
+}

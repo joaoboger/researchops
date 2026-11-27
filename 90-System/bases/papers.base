@@ -1,0 +1,33 @@
+filters:
+  and:
+    - type == "paper"
+    - file.inFolder("10-Projects")
+views:
+  - type: table
+    name: Active by deadline
+    filters:
+      or:
+        - status == "drafting"
+        - status == "submitted"
+        - status == "camera-ready"
+    order:
+      - file.name
+      - project
+      - venue
+      - deadline
+      - status
+      - overleaf_url
+    sort:
+      - property: deadline
+        direction: ASC
+  - type: table
+    name: All
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - project
+      - venue
+      - deadline
+      - status

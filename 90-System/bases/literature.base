@@ -1,0 +1,57 @@
+filters:
+  and:
+    - type == "literature"
+    - file.inFolder("20-Literature")
+views:
+  - type: table
+    name: To read
+    filters:
+      and:
+        - status == "to-read"
+    order:
+      - file.name
+      - title
+      - authors
+      - year
+      - projects
+    sort:
+      - property: file.ctime
+        direction: DESC
+  - type: table
+    name: Reading
+    filters:
+      and:
+        - status == "reading"
+    order:
+      - file.name
+      - title
+      - year
+      - projects
+  - type: table
+    name: Read recently
+    filters:
+      and:
+        - status == "read"
+    order:
+      - file.name
+      - title
+      - year
+      - projects
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 10
+  - type: table
+    name: By project
+    groupBy:
+      property: projects
+      direction: ASC
+    order:
+      - file.name
+      - title
+      - year
+      - status
+    sort:
+      - property: year
+        direction: DESC

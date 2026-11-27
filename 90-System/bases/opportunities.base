@@ -1,0 +1,133 @@
+filters:
+  and:
+    - type == "opportunity"
+    - file.inFolder("30-Areas/career")
+formulas:
+  month: if(deadline, date(deadline).format("YYYY-MM MMM"), "rolling / no date")
+  due: if(deadline, date(deadline).format("ddd D MMM"), "rolling")
+  days_left: if(deadline, (date(deadline) - today()).days.round(), "")
+  open: status != "discarded" && status != "closed" && status != "rejected" && status != "declined"
+properties:
+  formula.due:
+    displayName: Deadline
+  formula.days_left:
+    displayName: Days left
+views:
+  - type: kanban
+    name: Calendar
+    filters:
+      and:
+        - formula.open
+    groupBy:
+      property: formula.month
+      direction: ASC
+    order:
+      - title
+      - formula.due
+      - formula.days_left
+      - status
+    sort:
+      - property: deadline
+        direction: ASC
+  - type: kanban
+    name: Board
+    filters:
+      and:
+        - formula.open
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - to-decide
+      - discarded
+      - apply
+      - preparing
+      - submitted
+      - interview
+      - offer
+      - accepted
+    order:
+      - title
+      - formula.due
+      - formula.days_left
+      - country
+    sort:
+      - property: deadline
+        direction: ASC
+  - type: table
+    name: Deadlines
+    filters:
+      and:
+        - formula.open
+    order:
+      - file.name
+      - title
+      - formula.due
+      - formula.days_left
+      - status
+      - country
+      - kind
+      - fit
+      - eligibility
+      - deadline_confirmed
+    sort:
+      - property: deadline
+        direction: ASC
+  - type: table
+    name: Active by deadline
+    filters:
+      or:
+        - status == "apply"
+        - status == "preparing"
+        - status == "submitted"
+        - status == "interview"
+        - status == "offer"
+    order:
+      - file.name
+      - title
+      - formula.due
+      - formula.days_left
+      - status
+      - host
+    sort:
+      - property: deadline
+        direction: ASC
+  - type: table
+    name: By country
+    filters:
+      and:
+        - formula.open
+    groupBy:
+      property: country
+      direction: ASC
+    order:
+      - file.name
+      - title
+      - kind
+      - status
+      - fit
+      - eligibility
+      - formula.due
+  - type: table
+    name: Industry
+    filters:
+      and:
+        - sector == "industry"
+    order:
+      - file.name
+      - title
+      - org
+      - country
+      - status
+      - fit
+      - formula.due
+  - type: table
+    name: Discarded and closed
+    filters:
+      and:
+        - "!formula.open"
+    order:
+      - file.name
+      - title
+      - status
+      - updated

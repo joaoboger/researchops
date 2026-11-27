@@ -1,0 +1,33 @@
+filters:
+  and:
+    - type == "claim"
+    - file.inFolder("10-Projects")
+views:
+  - type: table
+    name: Open claims
+    filters:
+      or:
+        - status == "hypothesis"
+        - status == "testing"
+    groupBy:
+      property: project
+      direction: ASC
+    order:
+      - file.name
+      - title
+      - status
+      - confidence
+      - evidence
+      - updated
+  - type: table
+    name: No evidence
+    filters:
+      and:
+        - evidence.isEmpty()
+        - status != "abandoned"
+    order:
+      - file.name
+      - title
+      - project
+      - status
+      - created

@@ -1,0 +1,48 @@
+filters:
+  and:
+    - type == "experiment"
+    - file.inFolder("10-Projects")
+views:
+  - type: table
+    name: Running
+    filters:
+      and:
+        - status == "running"
+    order:
+      - file.name
+      - title
+      - project
+      - machine
+      - job_ids
+      - wandb_url
+      - started
+    sort:
+      - property: started
+        direction: DESC
+  - type: table
+    name: Recent done
+    filters:
+      and:
+        - status == "done"
+    order:
+      - file.name
+      - title
+      - project
+      - claims
+      - machine
+      - finished
+    sort:
+      - property: finished
+        direction: DESC
+    limit: 10
+  - type: table
+    name: Planned
+    filters:
+      and:
+        - status == "planned"
+    order:
+      - file.name
+      - title
+      - project
+      - claims
+      - machine

@@ -1,0 +1,30 @@
+filters:
+  and:
+    - type == "trip"
+    - file.inFolder("10-Projects")
+views:
+  - type: table
+    name: Upcoming
+    filters:
+      or:
+        - status == "planning"
+        - status == "booked"
+    order:
+      - file.name
+      - title
+      - start
+      - registration
+      - visa
+      - flights
+      - hotel
+      - funding_secured
+    sort:
+      - property: start
+        direction: ASC
+  - type: table
+    name: All
+    order:
+      - file.name
+      - title
+      - start
+      - status

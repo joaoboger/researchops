@@ -1,0 +1,45 @@
+filters:
+  and:
+    - type == "result"
+    - file.inFolder("40-Resources/theory/results")
+views:
+  - type: table
+    name: Dictionary
+    groupBy:
+      property: citekey
+      direction: ASC
+    order:
+      - file.name
+      - title
+      - kind
+      - locator
+      - status
+      - topics
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Not verified
+    filters:
+      and:
+        - status != "V"
+    order:
+      - file.name
+      - title
+      - kind
+      - status
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: Our derivations
+    filters:
+      and:
+        - kind == "derivation"
+    order:
+      - file.name
+      - title
+      - status
+      - verified
+      - projects

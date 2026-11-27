@@ -1,0 +1,29 @@
+filters:
+  and:
+    - type == "decision"
+    - file.inFolder("10-Projects")
+views:
+  - type: table
+    name: Recent accepted
+    filters:
+      and:
+        - status == "accepted"
+    order:
+      - file.name
+      - title
+      - project
+      - date
+    sort:
+      - property: date
+        direction: DESC
+    limit: 10
+  - type: table
+    name: Proposed
+    filters:
+      and:
+        - status == "proposed"
+    order:
+      - file.name
+      - title
+      - project
+      - date

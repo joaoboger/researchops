@@ -1,0 +1,71 @@
+filters:
+  and:
+    - type == "lesson"
+    - file.inFolder("30-Areas/lessons")
+formulas:
+  times: seen.length
+properties:
+  formula.times:
+    displayName: Seen
+views:
+  - type: table
+    name: Dictionary
+    filters:
+      and:
+        - status != "retired"
+    groupBy:
+      property: kind
+      direction: ASC
+    order:
+      - file.name
+      - rule
+      - projects
+      - status
+      - formula.times
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Not encoded
+    filters:
+      and:
+        - status == "open"
+    order:
+      - file.name
+      - rule
+      - kind
+      - cost
+      - formula.times
+    sort:
+      - property: formula.times
+        direction: DESC
+  - type: table
+    name: Recurring
+    filters:
+      and:
+        - formula.times > 1
+    order:
+      - file.name
+      - rule
+      - status
+      - encoded_in
+      - formula.times
+      - updated
+    sort:
+      - property: formula.times
+        direction: DESC
+  - type: table
+    name: Feedback from others
+    filters:
+      and:
+        - source != "me"
+        - source != "AI"
+    order:
+      - file.name
+      - source
+      - rule
+      - status
+      - created
+    sort:
+      - property: created
+        direction: DESC

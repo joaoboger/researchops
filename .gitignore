@@ -1,0 +1,22 @@
+# Obsidian per-device state
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+.DS_Store
+
+# Obsidian plugin code (installed from the community store; their settings, data.json, are versioned)
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/manifest.json
+.obsidian/plugins/*/styles.css
+
+# Never version documents with ID numbers or signatures
+*-signed.pdf
+30-Areas/career/applications/**/*.pdf
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

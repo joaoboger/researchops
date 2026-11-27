@@ -1,0 +1,34 @@
+filters:
+  and:
+    - type == "grant"
+    - file.inFolder("10-Projects")
+views:
+  - type: table
+    name: Open by deadline
+    filters:
+      or:
+        - status == "candidate"
+        - status == "drafting"
+        - status == "submitted"
+    order:
+      - file.name
+      - funder
+      - status
+      - eligibility
+      - deadline
+      - amount_requested
+    sort:
+      - property: deadline
+        direction: ASC
+  - type: table
+    name: All
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - funder
+      - status
+      - eligibility
+      - deadline
+      - amount_awarded
