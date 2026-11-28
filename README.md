@@ -1,6 +1,6 @@
-# think-first-vault
+# ResearchOps
 
-**A research notebook built around falsifiable claims, experiments and evidence. AI agents keep the records; the reasoning stays yours.**
+**The operations layer for research and development with AI agents: claims, experiments, evidence and lessons in one loop. Agents automate the bookkeeping; you keep the judgment.**
 
 ![The research loop as an iterated map: judgment J (you) chooses the question, states what refutes the claim, interprets and decides; agents A search, plan, run and record, constrained by lessons L.](90-System/figures/think-first-loop.svg)
 
@@ -36,7 +36,7 @@ This vault aims to implement this `usage philosophy` structure of the notes. Rou
 ## Getting started
 1. Create a private copy: **Use this template → Private repository**, or
    ```bash
-   gh repo create my-vault --template joaoboger/think-first-vault --private --clone
+   gh repo create my-vault --template joaoboger/researchops --private --clone
    ```
 2. Open the folder in Obsidian and install the community plugins Templater, Kanban and Tasks.
 3. Open an agent in the folder (Claude Code, Codex CLI, Gemini CLI, Cursor) and give it:

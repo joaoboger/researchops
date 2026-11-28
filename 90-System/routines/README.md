@@ -19,7 +19,7 @@ Run from the vault folder. Pick one:
 - **Claude** (desktop app, Code tab): ask "create a scheduled task, Mondays 09:00, in this folder: follow 90-System/routines/weekly-review-routine.md". It runs while the app is open, or on next launch.
 - **Claude Code / Codex CLI / Gemini CLI from cron or launchd** (non-interactive mode), e.g. a crontab line:
   ```
-  0 9 * * 1  cd ~/think-first-vault && claude -p "Follow 90-System/routines/weekly-review-routine.md"
+  0 9 * * 1  cd ~/my-vault && claude -p "Follow 90-System/routines/weekly-review-routine.md"
   ```
   Use `codex exec "…"` or `gemini -p "…"` for the other CLIs. Each needs permission to edit files and search the web without asking; set that in the tool's own config and keep it limited to this folder.
 - **By hand:** open your agent in the vault and say "run the weekly review routine".
