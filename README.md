@@ -1,13 +1,17 @@
 # ResearchOps
 
+[![checks](https://github.com/joaoboger/researchops/actions/workflows/checks.yml/badge.svg)](https://github.com/joaoboger/researchops/actions/workflows/checks.yml)
+
 **The operations layer for research and development with AI agents: claims, experiments, evidence and lessons in one loop. Agents automate the bookkeeping; you keep the judgment.**
 
 ![The research loop as an iterated map: judgment J (you) chooses the question, states what refutes the claim, interprets and decides; agents A search, plan, run and record, constrained by lessons L.](90-System/figures/think-first-loop.svg)
 
 An open-source Obsidian vault for people who run research or development across several projects. It structures the loop from question to claim, experiment, evidence and decision, and keeps a record of what went wrong. AI agents (Claude, Codex, Gemini) handle the bookkeeping under one shared rulebook, `AGENTS.md`. Judgment stays with you: what to test, what counts as evidence, what to conclude.
 
+**In use.** This template is extracted from the vault I have used every day since October 2026 across 7 research projects: 136 experiments, 56 claims and 60 lessons, 21 of them now enforced by tests or checks. Built by João Böger, PhD researcher at DTU working on machine learning for dynamical systems ([Google Scholar](https://scholar.google.com/citations?user=Y4KcyjUAAAAJ&hl=en), [LinkedIn](https://www.linkedin.com/in/joaoboger/)).
+
 ## Why
-AI can improve the work you hand in while weakening your ability to do it and to judge it. Miles Cranmer's talk [How to Avoid AI Brain Rot](https://www.youtube.com/watch?v=uXC7OuCas2Q) is a great example on ideas and guidelines for how to use AI to extend your thinking rather than replace it. 
+AI can improve the work you hand in while weakening your ability to do it and to judge it. Miles Cranmer's talk [How to Avoid AI Brain Rot](https://www.youtube.com/watch?v=uXC7OuCas2Q) is a good source of ideas and guidelines for using AI to extend your thinking rather than replace it. 
 
 This vault aims to build that philosophy into the structure of the notes. Routine work is delegated to agents. Claims, interpretation and decisions are not: they have fields that only you fill, and a lint reports when they are left empty.
 
