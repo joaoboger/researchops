@@ -1,0 +1,20 @@
+# Runs the vault's tests, then both lints on the bundled example; a lint line fails the job.
+name: checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: Tests (lints and template scripts)
+        working-directory: 90-System/lint
+        run: python -m pytest -q
+      - name: Lints on the example vault
+        run: |
+          python 90-System/lint/vault_lint.py | tee loop.txt
+          python 90-System/lint/results_lint.py | tee results.txt
+          grep -q "no problems" loop.txt && grep -q "no problems" results.txt
