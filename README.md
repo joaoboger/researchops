@@ -9,7 +9,7 @@ An open-source Obsidian vault for people who run research or development across 
 ## Why
 AI can improve the work you hand in while weakening your ability to do it and to judge it. Miles Cranmer's talk [How to Avoid AI Brain Rot](https://www.youtube.com/watch?v=uXC7OuCas2Q) is a great example on ideas and guidelines for how to use AI to extend your thinking rather than replace it. 
 
-This vault aims to implement this `usage philosophy` structure of the notes. Routine work is delegated: claims, interpretation and decisions have fields that only you fill, and a lint reports when they are left empty.
+This vault aims to build that philosophy into the structure of the notes. Routine work is delegated to agents. Claims, interpretation and decisions are not: they have fields that only you fill, and a lint reports when they are left empty.
 
 ## A typical week
 - **Reading.** A weekly digest lists 5 new papers in your areas; you choose 3. A theory recap asks 3 questions, with answers folded until you have tried.
