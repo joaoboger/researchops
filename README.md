@@ -76,5 +76,9 @@ Contributions are welcome: routines, templates and checks that keep judgment wit
 
 Background and the studies behind the approach: [`90-System/think-first.md`](90-System/think-first.md).
 
+## Credits
+- Miles Cranmer, [How to Avoid AI Brain Rot](https://www.youtube.com/watch?v=uXC7OuCas2Q): the idea of using AI to extend your thinking, not replace it.
+- Waldemar Neto, [Dev Lab](https://www.youtube.com/@WaldemarNetoDevLab): practices for AI-assisted development that keep the code and the agents' context small and manageable.
+
 ## License
 MIT. See [LICENSE](LICENSE).
