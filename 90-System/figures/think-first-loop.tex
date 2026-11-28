@@ -1,0 +1,83 @@
+% The research loop as an iterated map: x_{k+1} = J(A_L(x_k)).
+% Build: pdflatex think-first-loop.tex && pdftocairo -svg think-first-loop.pdf think-first-loop.svg
+% Palette: pdflatex "\def\palette{2}\input{think-first-loop}" (default 1).
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,mathptmx,courier}
+\usetikzlibrary{arrows.meta,positioning,calc,shadows.blur}
+
+% jA -> jB: your gradient (boxes, arc); agents stay slate.
+\ifdefined\palette\else\def\palette{1}\fi
+\ifcase\palette\or
+  \definecolor{jA}{HTML}{3730A3}\definecolor{jB}{HTML}{7C3AED}% 1 indigo -> violet
+\or
+  \definecolor{jA}{HTML}{1E3A8A}\definecolor{jB}{HTML}{2563EB}% 2 navy -> blue
+\or
+  \definecolor{jA}{HTML}{0F766E}\definecolor{jB}{HTML}{0891B2}% 3 teal -> cyan
+\or
+  \definecolor{jA}{HTML}{9F1239}\definecolor{jB}{HTML}{EA580C}% 4 crimson -> orange
+\fi
+\definecolor{ink}{HTML}{1E293B}   \definecolor{muted}{HTML}{475569}
+\definecolor{slateA}{HTML}{F8FAFC} \definecolor{slateB}{HTML}{E2E8F0} \definecolor{edge}{HTML}{CBD5E1}
+
+\pgfdeclarelayer{paper}\pgfsetlayers{paper,main}
+\begin{document}
+\begin{tikzpicture}[
+  >={Stealth[length=3mm,width=2.4mm,round]}, font=\Large, node distance=1.3cm and 1.1cm,
+  box/.style={align=center, minimum width=4.5cm, minimum height=2cm, inner xsep=10pt,
+    inner ysep=9pt, rounded corners=7pt, font=\LARGE\bfseries},
+  J/.style={box, left color=jA, right color=jB, draw=none, text=white,
+    blur shadow={shadow xshift=0.8pt, shadow yshift=-1.6pt, shadow opacity=30, shadow blur steps=10}},
+  A/.style={box, top color=slateA, bottom color=slateB, draw=edge, line width=1pt, text=ink,
+    blur shadow={shadow xshift=0.6pt, shadow yshift=-1.2pt, shadow opacity=18, shadow blur steps=10}},
+  lab/.style={font=\large\ttfamily\bfseries, text=ink, align=center},
+  arr/.style={->, line width=1.6pt, ink, line cap=round},
+]
+% Title and subtitle on tight lines, so the pair sits centered in the box.
+\newcommand\two[3]{#1\\[-1pt]{\large\ttfamily\bfseries\color{#3}#2}}
+\newcommand\you[2]{\two{#1}{#2}{white!82!jA}}
+\newcommand\ag[2]{\two{#1}{#2}{muted}}
+
+% --- judgment layer (yours) ---
+\node[J] (q) {\you{question}{$q_k$}};
+\node[J, right=of q] (c) {\you{claim $H_k$}{what refutes it?}};
+\node[J, right=2.9cm of c] (i) {\you{interpretation}{in my own words}};
+\node[J, right=of i] (d) {\you{decision}{update $H_k$}};
+
+% --- execution layer (agents) ---
+\node[A, below=2.4cm of q] (s) {\ag{search, digest}{5 papers -> pick 3}};
+\node[A, below=2.4cm of c] (p) {\ag{plan, IDs, links}{EXP <-> CLM}};
+\node[A, below=2.4cm of i] (r) {\ag{run, record}{commit, figure}};
+\node[A, below=2.4cm of d] (l) {\ag{lessons $\mathcal{L}$}{rules + checks}};
+
+% --- maps ---
+\draw[arr] (s) -- node[lab, left] {literature} (q);
+\draw[arr] (q) -- (c);
+\draw[arr] (c) -- node[lab, right] {specify:\\gaps asked,\\never guessed} (p);
+\draw[arr] (p) -- node[lab, below=2pt] {execute} (r);
+\draw[arr] (r) -- node[lab, right] {figure\\before\\number} (i);
+\draw[arr] (i) -- (d);
+\draw[arr] (d) -- node[lab, right] {mistakes\\-> rules} (l);
+\draw[arr, muted, dash pattern=on 6pt off 5pt] (l.south) to[out=-155, in=-25, looseness=0.7]
+  node[lab, below=2pt] {constrain every later run: $A = A_{\mathcal{L}}$} (p.south);
+\draw[->, line width=2.6pt, jB, line cap=round] (d.north) to[out=155, in=25, looseness=0.7]
+  node[above=3pt, text=jA] {\textbf{iterate:} \ $x_{k+1} = J\big(A_{\mathcal{L}}(x_k)\big)$} (q.north);
+
+% --- layer labels ---
+\coordinate (W) at ($(q.west)+(-0.35,0)$);
+\node[anchor=east, align=right, text=jA] at (W) {\textbf{\textit{J}:}\\\textbf{you}};
+\node[anchor=east, align=right, text=muted] at (W|-s) {\textbf{\textit{A}:}\\\textbf{agents}};
+
+% --- legend, under a fading rule ---
+\coordinate (R) at ($(p.south)!0.5!(r.south)+(0,-2.0)$);
+\shade[left color=white, right color=white, middle color=jB] ($(R)+(-10,-0.6pt)$) rectangle ($(R)+(10,0.6pt)$);
+\node[anchor=north, align=center, font=\Large, text=ink] at ($(R)+(0,-0.15)$)
+  {\textcolor{jA}{\textbf{\textit{J} (judgment)}} chooses the question, states what refutes $H_k$, reads the evidence, decides.\\[2pt]
+   \textbf{\textit{A} (tools)} does the rest, and grows with every new model. \ \textbf{Expertise stays the fixed point.}};
+
+\begin{pgfonlayer}{paper}
+  \fill[white] ([shift={(-6pt,-6pt)}]current bounding box.south west)
+    rectangle ([shift={(6pt,6pt)}]current bounding box.north east);
+\end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

@@ -2,6 +2,8 @@
 
 **A research notebook built around falsifiable claims, experiments and evidence. AI agents keep the records; the reasoning stays yours.**
 
+![The research loop as an iterated map: judgment J (you) chooses the question, states what refutes the claim, interprets and decides; agents A search, plan, run and record, constrained by lessons L.](90-System/figures/think-first-loop.svg)
+
 An open-source Obsidian vault for people who run research or development across several projects. It structures the loop from question to claim, experiment, evidence and decision, and keeps a record of what went wrong. AI agents (Claude, Codex, Gemini) handle the bookkeeping under one shared rulebook, `AGENTS.md`. Judgment stays with you: what to test, what counts as evidence, what to conclude.
 
 ## Why
