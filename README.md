@@ -1,68 +1,69 @@
 # think-first-vault
 
-**An Obsidian vault for research with AI agents, where the AI does the bookkeeping and you keep the thinking.**
+**A research notebook built around falsifiable claims, experiments and evidence. AI agents keep the records; the reasoning stays yours.**
 
-For PhD and MSc students, researchers and professionals who juggle several projects: one place for ideas, falsifiable claims, experiments, decisions, reading and lessons learned, with instructions that Claude, ChatGPT (Codex) and Gemini agents all follow.
+An open-source Obsidian vault for people who run research or development across several projects. It structures the loop from question to claim, experiment, evidence and decision, and keeps a record of what went wrong. AI agents (Claude, Codex, Gemini) handle the bookkeeping under one shared rulebook, `AGENTS.md`. Judgment stays with you: what to test, what counts as evidence, what to conclude.
 
 ## Why
-AI can make what you hand in better while making you worse at doing it and judging it. Miles Cranmer's talk [How to Avoid AI Brain Rot](https://www.youtube.com/watch?v=uXC7OuCas2Q) argues for using AI to extend your abilities rather than replace your thinking: keep the struggle when you learn, delegate only what you can check, and be able to explain and defend anything you rely on.
+AI can improve the work you hand in while weakening your ability to do it and to judge it. Miles Cranmer's talk [How to Avoid AI Brain Rot](https://www.youtube.com/watch?v=uXC7OuCas2Q) argues for using AI to extend your thinking rather than replace it. This vault puts that into the structure of the notes. Routine work is delegated. Claims, interpretation and decisions have fields that only you fill, and a lint reports when they are left empty.
 
-This vault turns that into structure instead of willpower:
+## A typical week
+- **Reading.** A weekly digest lists 5 new papers in your areas; you choose 3. A theory recap asks 3 questions, with answers folded until you have tried.
+- **A new idea.** You ask the agent to turn it into a claim. It drafts one, asks what result would refute it, and does not fill in thresholds or baselines you have not stated.
+- **Planning.** The agent creates the experiment note, its ID, a board card and the links to the claim. Open points are marked `[NEEDS CLARIFICATION]` and put to you one at a time.
+- **Results.** The agent records commit and machine and shows the figure before any number. You write "In my own words": what the result means and how it could be wrong.
+- **A bug.** The fix starts from a failing test. The mistake becomes a lesson, a one-line rule agents read before related work.
+- **Review.** The agent drafts the weekly review from git and note changes; a lint lists loose ends. You set the next week's priorities.
 
-| You keep | The AI does |
+## Contents
+| Component | Purpose |
 |---|---|
-| The question, and the claim that could prove you wrong | Notes, IDs, links, board cards |
-| Judging evidence: a claim's status changes only when you say so | Experiment bookkeeping, drafting the evidence line |
-| "In my own words": what a result means and how it could be wrong | Code under tests, a plot before every claimed result |
-| Choosing 3 papers of 5 each week | Searching new papers, writing the digest |
-| Answering the theory self-test before opening the answers | Writing the recap and the questions |
-| Decisions and next week's top 3 | Drafting the weekly review from your git history |
-| Trying first when you learn | Quizzing you with hints, not answers |
+| Projects | Index note and Kanban board per project |
+| Claims, experiments, decisions | `CLM`/`EXP`/`DEC` notes with sequential IDs, linked both ways; each experiment records its commit and run |
+| Home dashboard | Running experiments, claims without evidence, overdue tasks |
+| Lessons | Past mistakes as rules; `open` until a test or check enforces them |
+| Literature | Zotero → one note per paper, named by citekey |
+| Results dictionary | Theorems with their hypotheses; verified only after two independent readings |
+| Routines | Weekly review, literature watch, career watch, as plain prompt files you schedule |
+| Checks | `vault_lint.py` (loop integrity), `results_lint.py` (results dictionary) |
+| Admin | Grants, conference trips, career tracker, self-study by book |
+| Example | `10-Projects/pendulum/`: idea → claim → experiment → refutation → decision → lesson |
 
-More in [`90-System/think-first.md`](90-System/think-first.md), with the studies behind it.
+## Getting started
+1. Create a private copy: **Use this template → Private repository**, or
+   ```bash
+   gh repo create my-vault --template joaoboger/think-first-vault --private --clone
+   ```
+2. Open the folder in Obsidian and install the community plugins Templater, Kanban and Tasks.
+3. Open an agent in the folder (Claude Code, Codex CLI, Gemini CLI, Cursor) and give it:
+   ```text
+   Read AGENTS.md and 90-System/how-i-work.md. Then ask me, one question at a time,
+   about my field, my projects and how I work. From my answers:
+   1. replace the reference examples in AGENTS.md with ones from my field,
+   2. create a project note and a board for each project,
+   3. draft my current open question as a claim, marking what I left unspecified.
+   Do not decide for me; show each change.
+   ```
 
-## The loop
-```mermaid
-flowchart LR
-  I[Idea] --> C[Claim<br/>falsifiable]
-  C --> E[Experiment<br/>planned]
-  E --> R[Run<br/>commit + machine]
-  R --> O[Results<br/>plot first]
-  O --> W[In my own words]
-  W --> U[Claim update<br/>you decide]
-  U --> D[Decision]
-  U --> L[Lesson<br/>rule for next time]
-  L -. read before work .-> E
-```
-A worked example, `10-Projects/pendulum/`, goes through every step (idea → refuted claim → decision → lesson).
+Details in [`90-System/setup.md`](90-System/setup.md).
 
-## What's inside
-- **Core:** projects with Kanban boards; ideas, claims (`CLM-…`), experiments (`EXP-…`), decisions (`DEC-…`), papers; daily and weekly journal; a Home dashboard (Obsidian Bases + Tasks) with running experiments, claims without evidence, overdue cards.
-- **Lessons:** one note per mistake or piece of feedback, with a one-line rule your agents read before any work, `open` until a test or check enforces it.
-- **Checks:** `vault_lint.py` reports broken promises of the loop (one-way links, experiments closed without your own words or a commit, claims moved without evidence, open `[NEEDS CLARIFICATION]` markers); `results_lint.py` checks the theorem dictionary.
-- **Literature:** Zotero → ZotLit notes named by citekey; a results dictionary of theorems with their hypotheses, verified only after two independent readings (with a lint script).
-- **Routines:** prompts for a weekly review draft, a weekly literature watch (5 candidates, you pick 3, plus a canon re-read and a theory self-test) and a career watch (new openings and deadlines). Run them from Claude's scheduled tasks or from cron with any agent CLI.
-- **Admin:** grant and trip notes, a career tracker with calendar and board views, and self-study pages per book.
+## Adapting it
+The vault is a starting point. Notes are Markdown with YAML properties, and the rules live in one file, so changes are small and can be made by hand or by asking an agent:
+- "Remove the grants module and its links."
+- "Add a note type for interviews, with a template and a Base view."
+- "Run the weekly review on Thursdays and include teaching."
+- "Add a rule: plots use SI units."
 
-## Works with
+Contributions are welcome: routines, templates and checks that keep judgment with the researcher. Keep them field-agnostic and free of personal data.
+
+## Agent compatibility
 | Agent | Reads |
 |---|---|
-| Codex CLI / ChatGPT agents, Cursor, others following the AGENTS.md convention | `AGENTS.md` |
+| Codex CLI / ChatGPT agents, Cursor, others using the AGENTS.md convention | `AGENTS.md` |
 | Claude Code, Claude desktop | `CLAUDE.md` → imports `AGENTS.md` |
 | Gemini CLI | `GEMINI.md` → imports `AGENTS.md` |
 
-One instruction file, so every agent works by the same rules.
-
-## Quick start
-1. **Use this template → Private repository.** Your vault holds unpublished work; keep it private.
-2. Open the folder in Obsidian and install the community plugins Templater, Kanban and Tasks (ZotLit, Excalidraw and Obsidian Git optional). Settings are preconfigured.
-3. Read `Home.md`, walk through the pendulum example, then create your first project with "Templater: Create new note from template".
-4. Open your AI agent in the folder: "Read AGENTS.md and help me set up my first project."
-
-Full guide: [`90-System/setup.md`](90-System/setup.md).
-
-## Contributing
-Issues and pull requests are welcome, especially routines and templates that keep the thinking with the human. Keep changes field-agnostic and free of personal data.
+Background and the studies behind the approach: [`90-System/think-first.md`](90-System/think-first.md).
 
 ## License
 MIT. See [LICENSE](LICENSE).
