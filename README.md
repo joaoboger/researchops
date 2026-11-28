@@ -23,6 +23,9 @@ This vault aims to build that philosophy into the structure of the notes. Routin
 - **A bug.** The fix starts from a failing test. The mistake becomes a lesson, a one-line rule agents read before related work.
 - **Review.** The agent drafts the weekly review from git and note changes; a lint lists loose ends. You set the next week's priorities.
 
+![An experiment and the claim it tests, side by side in Obsidian: the claim states what would refute it, the experiment records results and the owner's own interpretation, and the evidence log links them.](90-System/figures/obsidian-pendulum.png)
+*The worked example in Obsidian: an experiment (left) and the claim it refuted (right).*
+
 ## Contents
 | Component | Purpose |
 |---|---|
