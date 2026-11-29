@@ -8,7 +8,7 @@
 
 An open-source Obsidian vault for people who run research or development across several projects. It structures the loop from question to claim, experiment, evidence and decision, and keeps a record of what went wrong. AI agents (Claude, Codex, Gemini) handle the bookkeeping under one shared rulebook, `AGENTS.md`. Judgment stays with you: what to test, what counts as evidence, what to conclude.
 
-**In use.** This template is extracted from the vault I have used every day since October 2026 across 7 research projects: 136 experiments, 56 claims and 60 lessons, 21 of them now enforced by tests or checks. Built by João Böger, PhD researcher at DTU working on machine learning for dynamical systems ([Google Scholar](https://scholar.google.com/citations?user=Y4KcyjUAAAAJ&hl=en), [LinkedIn](https://www.linkedin.com/in/joaoboger/)).
+**In use.** This template is extracted from the vault I have used every day since October 2026 across 7 research projects: 136 experiments, 56 claims and 62 lessons, 22 of them now enforced by tests or checks. Built by João Böger, PhD researcher at DTU working on machine learning for dynamical systems ([Google Scholar](https://scholar.google.com/citations?user=Y4KcyjUAAAAJ&hl=en), [LinkedIn](https://www.linkedin.com/in/joaoboger/)).
 
 ## Why
 AI can improve the work you hand in while weakening your ability to do it and to judge it. Miles Cranmer's talk [How to Avoid AI Brain Rot](https://www.youtube.com/watch?v=uXC7OuCas2Q) is a good source of ideas and guidelines for using AI to extend your thinking rather than replace it. 
